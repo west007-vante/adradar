@@ -1,0 +1,36 @@
+{
+  "_source": "Offer card 002 (verified evidence). Competitor prices = real. Reddit pains = real verbatim. Demo ad feed = illustrative, NOT live-captured (Meta Ad Library API pending identity verification).",
+  "competitors": [
+    { "name": "AdSpy",      "price": "$149/mo",   "angle": "198M+ ads, agency focus",        "overkill": true },
+    { "name": "SpyFu",      "price": "$39–59/mo", "angle": "Google + Meta, keywords",         "overkill": false },
+    { "name": "Panoramata", "price": "freemium",  "angle": "multi-brand, broad scope",        "overkill": false },
+    { "name": "Ads Uploader","price": "$59/mo",   "angle": "upload/management, not monitoring","overkill": false },
+    { "name": "AdRadar",    "price": "$19/mo",    "angle": "1 input → alerts. That's it.",    "us": true }
+  ],
+  "pains_reddit": [
+    "I got tired of manually checking competitors' Meta ads, so I built a tool for it.",
+    "You launched a creative your competitor ran 3 weeks ago — now YOU look like the copycat.",
+    "They changed the offer 2 weeks ago. By the time you reacted, they'd already validated it.",
+    "Paying $149/mo for AdSpy and using 3% of the features."
+  ],
+  "value_stack": [
+    "Auto-monitor up to 10 competitors",
+    "Daily email digest with a screenshot of every new ad",
+    "Per-competitor ad history (creative evolution)",
+    "Instant Slack / webhook alerts",
+    "Weekly CSV export"
+  ],
+  "pricing": [
+    { "id": "starter", "name": "Starter", "price": 19, "limit": "3 competitors", "channel": "Daily email digest", "features": ["3 competitors","Daily email digest","7-day ad history","CSV export"], "popular": false },
+    { "id": "growth",  "name": "Growth",  "price": 29, "limit": "10 competitors", "channel": "Email + Slack alerts", "features": ["10 competitors","Email + instant Slack alerts","30-day ad history","CSV export","Creative change diffs"], "popular": true },
+    { "id": "pro",     "name": "Pro",     "price": 59, "limit": "25 competitors", "channel": "Email + Slack + webhook", "features": ["25 competitors","Email + Slack + webhook","90-day ad history","CSV export","Creative change diffs","Priority crawl (hourly)"], "popular": false }
+  ],
+  "order_bump": { "label": "Add Google Ads monitoring", "price": 9 },
+  "demo_feed": [
+    { "brand": "Glow Skincare Co.", "handle": "glowskincare", "event": "new",     "headline": "Summer bundle — 40% off your first glow kit", "format": "Image",    "platform": "Facebook, Instagram", "seen": "2h ago",  "status_color": "green" },
+    { "brand": "Glow Skincare Co.", "handle": "glowskincare", "event": "changed", "headline": "Offer changed: 40% off → buy 2 get 1 free",     "format": "Carousel", "platform": "Instagram",            "seen": "6h ago",  "status_color": "amber" },
+    { "brand": "PeakFit Gear",      "handle": "peakfitgear",  "event": "new",     "headline": "The 12-week shred — start today",            "format": "Video",    "platform": "Reels",                "seen": "1d ago",  "status_color": "green" },
+    { "brand": "Nomad Coffee",      "handle": "nomadcoffee",  "event": "paused",  "headline": "First bag free — paused after 18 days live",  "format": "Image",    "platform": "Facebook",             "seen": "1d ago",  "status_color": "red" },
+    { "brand": "PeakFit Gear",      "handle": "peakfitgear",  "event": "new",     "headline": "UGC testimonial — 'lost 8kg in 6 weeks'",    "format": "Video",    "platform": "Reels, Stories",       "seen": "2d ago",  "status_color": "green" }
+  ]
+}

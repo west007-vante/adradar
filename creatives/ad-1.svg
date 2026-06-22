@@ -1,0 +1,135 @@
+<svg width="1080" height="1350" viewBox="0 0 1080 1350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AdRadar ad — Stop opening the Meta Ad Library by hand every morning.">
+  <defs>
+    <!-- ambient brand glows -->
+    <radialGradient id="g1-glowGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E599" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00E599" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g1-glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4D7CFE" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#4D7CFE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g1-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11141B"/>
+      <stop offset="100%" stop-color="#0C0E13"/>
+    </linearGradient>
+    <linearGradient id="g1-sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E599" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00E599" stop-opacity="0"/>
+    </linearGradient>
+    <!-- fade the manual list out toward the radar -->
+    <linearGradient id="g1-listFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1080" height="1350" fill="#07080B"/>
+  <ellipse cx="900" cy="120" rx="620" ry="440" fill="url(#g1-glowGreen)"/>
+  <ellipse cx="120" cy="1180" rx="560" ry="420" fill="url(#g1-glowBlue)"/>
+
+  <!-- ===== brand lockup (top-left) ===== -->
+  <g transform="translate(80,86)">
+    <g transform="scale(1.5)">
+      <circle cx="14" cy="14" r="12.5" stroke="#00E599" stroke-opacity=".28" stroke-width="1.4"/>
+      <circle cx="14" cy="14" r="7.5" stroke="#00E599" stroke-opacity=".5" stroke-width="1.4"/>
+      <circle cx="14" cy="14" r="2.1" fill="#00E599"/>
+      <path d="M14 14 L14 1.5 A12.5 12.5 0 0 1 25.5 9.2 Z" fill="#00E599" fill-opacity=".16"/>
+      <line x1="14" y1="14" x2="14" y2="1.5" stroke="#00E599" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="21" cy="7" r="1.6" fill="#00E599"/>
+    </g>
+    <text x="56" y="29" font-family="Inter, system-ui, sans-serif" font-weight="650" font-size="27" letter-spacing="-0.5" fill="#EAECF2">AdRadar</text>
+  </g>
+
+  <!-- mono eyebrow -->
+  <text x="80" y="200" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="20" letter-spacing="3.4" fill="#00E599">COMPETITOR AD INTEL</text>
+  <rect x="80" y="216" width="34" height="2" rx="1" fill="#00E599" fill-opacity="0.5"/>
+
+  <!-- ===== headline ===== -->
+  <!-- ~24 chars max per line at 70px bold -> within 920px usable -->
+  <g font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="70" letter-spacing="-2" fill="#EAECF2">
+    <text x="80" y="306">Stop opening the</text>
+    <text x="80" y="384">Meta <tspan fill="#00E599">Ad Library</tspan></text>
+    <text x="80" y="462">by hand every</text>
+    <text x="80" y="540">morning.</text>
+  </g>
+
+  <!-- subhead -->
+  <text x="80" y="610" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="27" letter-spacing="-0.2" fill="#9AA2B1">One brand in. AdRadar does the scroll for you —</text>
+  <text x="80" y="648" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="27" letter-spacing="-0.2" fill="#9AA2B1">and pings you the second something changes.</text>
+
+  <!-- ===== visual: manual Ad Library list being replaced by the radar ===== -->
+  <g transform="translate(80,712)">
+    <!-- card frame -->
+    <rect x="0" y="0" width="920" height="436" rx="22" fill="url(#g1-card)" stroke="#ffffff" stroke-opacity="0.08"/>
+    <!-- top-light inset hairline -->
+    <rect x="1" y="1" width="918" height="1" rx="0.5" fill="#ffffff" fill-opacity="0.05"/>
+
+    <!-- window chrome -->
+    <text x="32" y="44" font-family="'JetBrains Mono', monospace" font-size="15" letter-spacing="1.5" fill="#636B7A">facebook.com/ads/library</text>
+    <circle cx="864" cy="38" r="4.5" fill="#FF5C5C" fill-opacity="0.6"/>
+    <circle cx="884" cy="38" r="4.5" fill="#FFB020" fill-opacity="0.6"/>
+    <line x1="32" y1="66" x2="888" y2="66" stroke="#ffffff" stroke-opacity="0.07"/>
+
+    <!-- LEFT: the manual list, crossed out / fading -->
+    <g transform="translate(32,90)" opacity="0.92">
+      <!-- row 1 -->
+      <rect x="0" y="0" width="430" height="58" rx="10" fill="#161A23"/>
+      <rect x="16" y="14" width="30" height="30" rx="6" fill="#1B202B"/>
+      <rect x="60" y="16" width="150" height="9" rx="4.5" fill="url(#g1-listFade)" fill-opacity="0.55"/>
+      <rect x="60" y="34" width="96" height="8" rx="4" fill="#636B7A" fill-opacity="0.5"/>
+      <!-- row 2 -->
+      <rect x="0" y="70" width="430" height="58" rx="10" fill="#161A23"/>
+      <rect x="16" y="84" width="30" height="30" rx="6" fill="#1B202B"/>
+      <rect x="60" y="86" width="190" height="9" rx="4.5" fill="url(#g1-listFade)" fill-opacity="0.5"/>
+      <rect x="60" y="104" width="74" height="8" rx="4" fill="#636B7A" fill-opacity="0.45"/>
+      <!-- row 3 -->
+      <rect x="0" y="140" width="430" height="58" rx="10" fill="#161A23"/>
+      <rect x="16" y="154" width="30" height="30" rx="6" fill="#1B202B"/>
+      <rect x="60" y="156" width="120" height="9" rx="4.5" fill="url(#g1-listFade)" fill-opacity="0.4"/>
+      <rect x="60" y="174" width="140" height="8" rx="4" fill="#636B7A" fill-opacity="0.4"/>
+      <!-- row 4 (most faded) -->
+      <rect x="0" y="210" width="430" height="58" rx="10" fill="#161A23" fill-opacity="0.7"/>
+      <rect x="16" y="224" width="30" height="30" rx="6" fill="#1B202B" fill-opacity="0.7"/>
+      <rect x="60" y="226" width="170" height="9" rx="4.5" fill="#636B7A" fill-opacity="0.3"/>
+      <rect x="60" y="244" width="90" height="8" rx="4" fill="#636B7A" fill-opacity="0.25"/>
+
+      <!-- the strike — manual work, crossed out -->
+      <line x1="-6" y1="6" x2="436" y2="262" stroke="#FF5C5C" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round"/>
+      <text x="0" y="300" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="1" fill="#FF5C5C" fill-opacity="0.85">// the manual scroll</text>
+    </g>
+
+    <!-- arrow: replaced by -->
+    <g transform="translate(494,236)" stroke="#9AA2B1" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="0" y1="0" x2="44" y2="0"/>
+      <polyline points="32,-11 44,0 32,11"/>
+    </g>
+
+    <!-- RIGHT: the radar that does it automatically -->
+    <g transform="translate(740,200)">
+      <circle cx="0" cy="0" r="118" fill="#00E599" fill-opacity="0.05"/>
+      <circle cx="0" cy="0" r="118" stroke="#00E599" stroke-opacity="0.18" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="78" stroke="#00E599" stroke-opacity="0.3" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="40" stroke="#00E599" stroke-opacity="0.45" stroke-width="1.4"/>
+      <!-- crosshair -->
+      <line x1="-118" y1="0" x2="118" y2="0" stroke="#00E599" stroke-opacity="0.12"/>
+      <line x1="0" y1="-118" x2="0" y2="118" stroke="#00E599" stroke-opacity="0.12"/>
+      <!-- sweep wedge -->
+      <path d="M0 0 L0 -118 A118 118 0 0 1 84 -83 Z" fill="url(#g1-sweep)"/>
+      <line x1="0" y1="0" x2="0" y2="-118" stroke="#00E599" stroke-width="2" stroke-linecap="round"/>
+      <!-- center + live blip -->
+      <circle cx="0" cy="0" r="5.5" fill="#00E599"/>
+      <circle cx="64" cy="-52" r="7" fill="#00E599"/>
+      <circle cx="64" cy="-52" r="14" stroke="#00E599" stroke-opacity="0.5" stroke-width="1.4"/>
+      <text x="0" y="150" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="1" fill="#00E599">auto · 24/7</text>
+    </g>
+  </g>
+
+  <!-- ===== CTA pill ===== -->
+  <g transform="translate(80,1216)">
+    <rect x="0" y="0" width="420" height="68" rx="34" fill="#00E599"/>
+    <text x="40" y="43" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.4" fill="#04130D">Start free  →  adradar.io</text>
+  </g>
+  <text x="528" y="1258" font-family="'JetBrains Mono', monospace" font-size="16" letter-spacing="0.5" fill="#636B7A">14-day trial · no card</text>
+</svg>

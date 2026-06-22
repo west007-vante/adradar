@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdRadar — Live demo · dashboard</title>
+<meta name="description" content="Interactive demo of the AdRadar dashboard: add a competitor, watch the feed of detected Meta ads fill up, see the daily email digest. Example data, clearly labeled.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;680;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- NAV (shared with index.html) -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img class="logo" src="assets/logo.svg" alt=""> AdRadar
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="demo.html" aria-current="page" style="color:var(--text)">Live demo</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+    <a class="btn btn-primary" href="checkout.html">Start free trial</a>
+  </div>
+</header>
+
+<!-- APP SHELL -->
+<main class="app">
+  <div class="wrap app-wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="side reveal">
+      <div class="side-brand">
+        <img class="logo" src="assets/logo.svg" alt="" style="width:24px;height:24px;">
+        <span>AdRadar</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Dashboard">
+        <a class="side-link active" href="#" aria-current="page">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Dashboard
+        </a>
+        <a class="side-link" href="#" data-noop>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/></svg>
+          Competitors
+          <span class="side-count mono" id="navCount">0</span>
+        </a>
+        <a class="side-link" href="#" data-noop>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          Alerts
+        </a>
+        <a class="side-link" href="#" data-noop>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="plan-badge">
+          <div class="flex items-center justify-between">
+            <span class="badge badge-green"><span class="dot dot-live"></span>Growth plan</span>
+          </div>
+          <p class="mono" id="planMeter">0 / 10 competitors</p>
+          <div class="plan-bar"><span id="planBar" style="width:0%"></span></div>
+          <a class="side-upgrade mono" href="checkout.html?plan=pro">Upgrade to Pro →</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <section class="main">
+
+      <!-- header row -->
+      <div class="main-head reveal">
+        <div>
+          <span class="eyebrow">Dashboard</span>
+          <h1 class="h2" style="margin-top:.6rem;font-size:clamp(1.7rem,3vw,2.3rem);">Competitor ad radar</h1>
+        </div>
+        <div class="live-pill mono">
+          <span class="dot dot-live"></span> Watching · last scan <span id="lastScan">just now</span>
+        </div>
+      </div>
+
+      <!-- HONESTY BANNER -->
+      <div class="info-bar reveal" role="note">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><path d="M12 8h.01"/></svg>
+        <p>
+          <strong>Demo view · example data.</strong>
+          Live Meta Ad Library connection is on the roadmap (requires Meta identity verification).
+          Every ad below is illustrative — not a real captured competitor ad.
+        </p>
+      </div>
+
+      <!-- STAT ROW -->
+      <div class="stat-row" id="stats" aria-label="Summary"></div>
+
+      <!-- ADD COMPETITOR -->
+      <div class="panel add-panel reveal">
+        <div class="add-head">
+          <h2 class="h3" style="font-size:1.15rem;">Add a competitor</h2>
+          <span class="mono dim" style="font-size:.74rem;">Paste a brand name or Facebook page</span>
+        </div>
+        <form class="add-form" id="addForm" autocomplete="off">
+          <div class="add-input">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="brandInput" name="brand" type="text" placeholder="e.g. Acme Supplements" maxlength="40" aria-label="Competitor brand name">
+          </div>
+          <button class="btn btn-primary" type="submit">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Watch this competitor
+          </button>
+        </form>
+        <p class="mono dim add-note">Adds a simulated example entry to this demo — no live crawl runs.</p>
+      </div>
+
+      <!-- WATCH LIST -->
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h2 class="h3" style="font-size:1.15rem;">Watch list</h2>
+          <span class="mono dim" style="font-size:.74rem;">Click a competitor to filter the feed</span>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <!-- FEED + DIGEST -->
+      <div class="grid feed-grid">
+
+        <!-- FEED -->
+        <div class="panel reveal">
+          <div class="panel-head">
+            <h2 class="h3" style="font-size:1.15rem;">Live ad feed</h2>
+            <span class="mono dim" id="feedFilter" style="font-size:.74rem;">All competitors</span>
+          </div>
+          <div class="feed" id="feed"></div>
+        </div>
+
+        <!-- DIGEST PREVIEW -->
+        <div class="reveal">
+          <div class="digest-card">
+            <div class="digest-bar">
+              <span class="mono dim" style="font-size:.7rem;">EMAIL PREVIEW</span>
+              <span class="badge" style="font-size:.66rem;padding:.3rem .55rem;">example</span>
+            </div>
+            <div class="digest-body">
+              <div class="digest-from">
+                <span class="digest-avatar"><img class="logo" src="assets/logo.svg" alt="" style="width:18px;height:18px;"></span>
+                <div>
+                  <strong style="display:block;font-size:.92rem;">Your daily AdRadar digest</strong>
+                  <span class="mono dim" style="font-size:.72rem;">radar@adradar.io · to you</span>
+                </div>
+              </div>
+              <p class="digest-lede">Here's what your competitors did in the last 24 hours:</p>
+              <div id="digestList"></div>
+              <a class="btn btn-ghost btn-block" href="#" data-noop style="margin-top:1.1rem;font-size:.9rem;">Open full digest in app</a>
+              <p class="mono dim" style="font-size:.66rem;margin-top:.9rem;text-align:center;">Mock email · illustrative data, not a real send.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- FOOTER (shared with index.html) -->
+<footer class="footer">
+  <div class="wrap flex items-center justify-between gap-2" style="flex-wrap:wrap;">
+    <span class="brand"><img class="logo" src="assets/logo.svg" alt=""> AdRadar</span>
+    <span>Competitive ad intelligence for people without an intel team.</span>
+    <span class="mono">© 2026 · built by Steve</span>
+  </div>
+</footer>
+
+<!-- toast -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- reveal safety-net (copied from index.html) -->
+<script>
+(function(){
+  var show = function(el){ el.classList.add('in'); };
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.08, rootMargin:'0px 0px -4% 0px'});
+    window.__io = io;
+    document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4*60)+'ms';io.observe(el);});
+  } else {
+    document.querySelectorAll('.reveal').forEach(show);
+  }
+  window.__revealAll = function(){ document.querySelectorAll('.reveal:not(.in)').forEach(show); };
+  window.addEventListener('load', function(){ setTimeout(window.__revealAll, 1200); });
+})();
+</script>
+
+<!-- dashboard logic -->
+<script>
+(function(){
+  "use strict";
+
+  var EVENT_LABEL  = { new: 'New ad', changed: 'Offer changed', paused: 'Paused' };
+  var EVENT_COLOR  = { green: 'var(--green)', amber: 'var(--amber)', red: 'var(--red)' };
+  var PLAN_LIMIT   = 10; // Growth plan, per BRAND.md
+
+  // mutable demo state (all illustrative)
+  var state = {
+    feed: [],            // ad rows
+    brands: [],          // unique competitor names in watch order
+    activeFilter: null,  // brand name or null = all
+    extra: 0             // # of user-added (simulated) entries
+  };
+
+  function colorFor(c){ return EVENT_COLOR[c] || 'var(--text-dim)'; }
+  function initialOf(name){ return (name || '?').trim().charAt(0).toUpperCase() || '?'; }
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  // deterministic-ish hue per brand so thumbnails differ but stay on-palette
+  function hueFor(name){
+    var h = 0; name = name || '';
+    for (var i=0;i<name.length;i++){ h = (h*31 + name.charCodeAt(i)) % 360; }
+    return h;
+  }
+
+  /* ---- renderers ---------------------------------------------------------- */
+
+  function renderStats(){
+    var f = state.feed;
+    var brands = uniqueBrands();
+    var counts = {
+      watched: brands.length,
+      neu:     f.filter(function(a){return a.event==='new';}).length,
+      changed: f.filter(function(a){return a.event==='changed';}).length,
+      paused:  f.filter(function(a){return a.event==='paused';}).length
+    };
+    var cards = [
+      ['Competitors watched', counts.watched, 'var(--text)',  'Across your watch list'],
+      ['New ads · 7d',        counts.neu,     'var(--green)', 'Fresh creatives detected'],
+      ['Changes detected',    counts.changed, 'var(--amber)', 'Offer / creative edits'],
+      ['Paused',              counts.paused,  'var(--red)',   'Stopped running']
+    ];
+    document.getElementById('stats').innerHTML = cards.map(function(c){
+      return '<div class="stat card-hover">'
+        + '<span class="stat-label mono">'+esc(c[0])+'</span>'
+        + '<span class="stat-num mono" style="color:'+c[2]+'">'+c[1]+'</span>'
+        + '<span class="stat-sub">'+esc(c[3])+'</span>'
+        + '</div>';
+    }).join('');
+
+    // plan meter + side counter
+    var n = counts.watched;
+    document.getElementById('planMeter').textContent = n + ' / ' + PLAN_LIMIT + ' competitors';
+    document.getElementById('planBar').style.width = Math.min(100, (n/PLAN_LIMIT)*100) + '%';
+    document.getElementById('navCount').textContent = n;
+  }
+
+  function uniqueBrands(){
+    var seen = {}, out = [];
+    state.feed.forEach(function(a){ if(!seen[a.brand]){ seen[a.brand]=1; out.push(a.brand); } });
+    // include brands added but with no feed row yet (edge case; we always add a row, but be safe)
+    state.brands.forEach(function(b){ if(!seen[b]){ seen[b]=1; out.push(b); } });
+    return out;
+  }
+
+  function renderChips(){
+    var brands = uniqueBrands();
+    var html = brands.map(function(b){
+      var active = state.activeFilter === b;
+      return '<button class="chip'+(active?' chip-active':'')+'" data-brand="'+esc(b)+'">'
+        + '<span class="chip-dot" style="background:hsl('+hueFor(b)+' 70% 60%)"></span>'
+        + esc(b)
+        + '<svg class="chip-x" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+        + '</button>';
+    }).join('');
+    document.getElementById('chips').innerHTML = html
+      || '<span class="dim" style="font-size:.92rem;">No competitors yet — add one above.</span>';
+  }
+
+  function feedRowHTML(a){
+    var color = colorFor(a.status_color);
+    var hue = hueFor(a.brand);
+    var label = EVENT_LABEL[a.event] || a.event;
+    var thumb = '<div class="thumb" style="--h:'+hue+'">'
+      + '<span class="thumb-init">'+esc(initialOf(a.brand))+'</span>'
+      + '<span class="thumb-fmt mono">'+esc(a.format)+'</span>'
+      + '<span class="thumb-dot" style="background:'+color+'"></span>'
+      + '</div>';
+    var exampleTag = a.example
+      ? '<span class="ex-tag mono">example</span>' : '';
+    return '<article class="ad" data-brand="'+esc(a.brand)+'">'
+      + thumb
+      + '<div class="ad-body">'
+        + '<div class="ad-top">'
+          + '<span class="status-dot" style="background:'+color+';box-shadow:0 0 8px '+color+'"></span>'
+          + '<span class="ad-event mono" style="color:'+color+'">'+esc(label)+'</span>'
+          + exampleTag
+          + '<span class="ad-seen mono">'+esc(a.seen)+'</span>'
+        + '</div>'
+        + '<h3 class="ad-headline">'+esc(a.headline)+'</h3>'
+        + '<div class="ad-meta mono">'+esc(a.brand)+' · '+esc(a.format)+' · '+esc(a.platform)+'</div>'
+      + '</div>'
+      + '</article>';
+  }
+
+  function renderFeed(){
+    var rows = state.feed.filter(function(a){
+      return !state.activeFilter || a.brand === state.activeFilter;
+    });
+    var box = document.getElementById('feed');
+    box.innerHTML = rows.map(feedRowHTML).join('')
+      || '<p class="dim" style="padding:8px 2px;">No ads for this competitor in the demo feed.</p>';
+    document.getElementById('feedFilter').textContent =
+      state.activeFilter ? ('Filtered · ' + state.activeFilter) : 'All competitors';
+  }
+
+  function renderDigest(){
+    var news = state.feed.filter(function(a){return a.event==='new';}).slice(0,3);
+    var box = document.getElementById('digestList');
+    if (!news.length){
+      box.innerHTML = '<p class="dim" style="font-size:.86rem;">No new ads in the last 24h.</p>';
+      return;
+    }
+    box.innerHTML = news.map(function(a){
+      var hue = hueFor(a.brand);
+      return '<div class="digest-item">'
+        + '<span class="digest-thumb" style="--h:'+hue+'">'+esc(initialOf(a.brand))+'</span>'
+        + '<div style="min-width:0;flex:1;">'
+          + '<div class="digest-h">'+esc(a.headline)+'</div>'
+          + '<div class="mono dim" style="font-size:.7rem;">'+esc(a.brand)+' · '+esc(a.platform)+'</div>'
+        + '</div>'
+        + '<span class="digest-badge mono">NEW</span>'
+      + '</div>';
+    }).join('');
+  }
+
+  function renderAll(){ renderStats(); renderChips(); renderFeed(); renderDigest(); }
+
+  /* ---- interactivity ------------------------------------------------------ */
+
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  // chip filter (event delegation; ignore clicks on the little x)
+  document.getElementById('chips').addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if (!btn) return;
+    var brand = btn.getAttribute('data-brand');
+    if (e.target.closest('.chip-x')){
+      // remove this competitor from the demo (simulated)
+      state.feed = state.feed.filter(function(a){ return a.brand !== brand; });
+      state.brands = state.brands.filter(function(b){ return b !== brand; });
+      if (state.activeFilter === brand) state.activeFilter = null;
+      renderAll();
+      toast('Removed “' + brand + '” from the demo watch list.');
+      return;
+    }
+    state.activeFilter = (state.activeFilter === brand) ? null : brand;
+    renderChips(); renderFeed();
+  });
+
+  // add competitor → scanning… → appends a labeled example row
+  document.getElementById('addForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = document.getElementById('brandInput');
+    var name = (input.value || '').trim();
+    if (!name){ input.focus(); return; }
+
+    // dup guard (case-insensitive)
+    var exists = uniqueBrands().some(function(b){ return b.toLowerCase() === name.toLowerCase(); });
+    if (exists){
+      toast('“' + name + '” is already on the watch list.');
+      state.activeFilter = name; renderChips(); renderFeed();
+      input.value = '';
+      return;
+    }
+
+    if (!state.brands.includes(name)) state.brands.push(name);
+    input.value = '';
+
+    // 1) show a transient "scanning…" placeholder row at the top of the feed
+    var feedBox = document.getElementById('feed');
+    var scan = document.createElement('div');
+    scan.className = 'scan-row';
+    scan.innerHTML =
+      '<span class="scan-spin" aria-hidden="true"></span>'
+      + '<span>Scanning the Meta Ad Library for <strong>' + esc(name) + '</strong>…</span>'
+      + '<span class="mono ex-tag" style="margin-left:auto;">example</span>';
+    feedBox.prepend(scan);
+    renderChips();                // chip appears immediately
+    state.activeFilter = null;    // show full feed so the new row is visible
+    document.getElementById('feedFilter').textContent = 'All competitors';
+
+    // 2) after a beat, replace scan with a real (simulated, labeled) feed row
+    setTimeout(function(){
+      var added = {
+        brand: name, handle: name.toLowerCase().replace(/[^a-z0-9]+/g,''),
+        event: 'new',
+        headline: 'First creative detected for ' + name,
+        format: 'Image', platform: 'Facebook, Instagram',
+        seen: 'just now', status_color: 'green',
+        example: true
+      };
+      state.feed.unshift(added);
+      state.extra++;
+      renderAll();
+      toast('Now watching “' + name + '” — example entry added.');
+      // mark last scan time as fresh
+      document.getElementById('lastScan').textContent = 'just now';
+    }, 1500);
+  });
+
+  // non-functional nav / buttons: keep honest, don't pretend
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-noop]');
+    if (!el) return;
+    e.preventDefault();
+    toast('Demo view — this section isn’t wired up in the demo.');
+  });
+
+  /* ---- boot --------------------------------------------------------------- */
+
+  fetch('data/market.json')
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      state.feed = (d.demo_feed || []).map(function(a){
+        var o = {}; for (var k in a) o[k]=a[k]; o.example = true; return o;
+      });
+      uniqueBrands().forEach(function(b){ if(!state.brands.includes(b)) state.brands.push(b); });
+      renderAll();
+      // re-observe any reveals (none injected here, but mirrors index.html safety)
+      if (window.__io) document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ window.__io.observe(el); });
+    })
+    .catch(function(err){
+      // graceful fallback so the page is never empty
+      console.error('AdRadar demo: failed to load data/market.json —', err);
+      document.getElementById('feed').innerHTML =
+        '<p class="dim" style="padding:8px 2px;">Couldn’t load the example feed (data/market.json). The dashboard shell is still shown above.</p>';
+      renderStats(); renderChips(); renderDigest();
+    });
+
+  // ensure reveals show even if load event was missed
+  setTimeout(function(){ if (window.__revealAll) window.__revealAll(); }, 1400);
+})();
+</script>
+
+<style>
+/* =========================================================================
+   demo.html — app-shell styles, built on the design system tokens
+   ========================================================================= */
+.app { padding-block: clamp(28px, 4vw, 44px) clamp(48px, 7vw, 80px); }
+.app-wrap { display: grid; grid-template-columns: 244px 1fr; gap: 28px; align-items: start; }
+
+/* ---- sidebar ------------------------------------------------------------- */
+.side {
+  position: sticky; top: 84px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elev) 100%);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 18px 14px; display: flex; flex-direction: column; gap: 18px;
+}
+.side-brand { display: flex; align-items: center; gap: .6rem; font-weight: 650; letter-spacing: -.02em; padding: .3rem .4rem .2rem; }
+.side-nav { display: grid; gap: 2px; }
+.side-link {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .62rem .7rem; border-radius: var(--radius-sm);
+  color: var(--text-muted); font-size: .94rem; font-weight: 500;
+  transition: background .18s, color .18s; position: relative;
+}
+.side-link svg { flex: none; opacity: .85; }
+.side-link:hover { background: var(--surface-hover); color: var(--text); }
+.side-link.active { background: var(--green-soft); color: var(--green); }
+.side-link.active::before {
+  content: ""; position: absolute; left: -14px; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 18px; border-radius: 0 3px 3px 0; background: var(--green);
+}
+.side-count { margin-left: auto; font-size: .72rem; color: var(--text-dim); background: var(--surface-2); border: 1px solid var(--line); padding: .1rem .42rem; border-radius: 999px; }
+.side-foot { margin-top: auto; }
+.plan-badge { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); padding: 12px; display: grid; gap: .6rem; }
+.plan-badge #planMeter { font-size: .74rem; color: var(--text-dim); }
+.plan-bar { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.plan-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--green), var(--blue)); transition: width .5s var(--ease); }
+.side-upgrade { font-size: .74rem; color: var(--green); }
+.side-upgrade:hover { text-decoration: underline; }
+
+/* ---- main ---------------------------------------------------------------- */
+.main { display: grid; gap: 18px; min-width: 0; }
+.main-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.live-pill { display: inline-flex; align-items: center; gap: .5rem; font-size: .76rem; color: var(--text-muted);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .8rem; }
+
+/* honesty banner — subtle info bar, not alarming */
+.info-bar {
+  display: flex; align-items: flex-start; gap: .7rem;
+  background: var(--blue-soft); border: 1px solid rgba(77,124,254,.28);
+  border-radius: var(--radius-sm); padding: 13px 16px; color: var(--text-muted);
+}
+.info-bar svg { flex: none; color: var(--blue); margin-top: 1px; }
+.info-bar p { font-size: .9rem; line-height: 1.55; }
+.info-bar strong { color: var(--text); font-weight: 600; }
+
+/* stat row */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elev) 100%);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-card); padding: 18px;
+  display: grid; gap: .3rem; transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
+}
+.stat:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow-pop); }
+.stat-label { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); }
+.stat-num { font-size: 2.1rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+.stat-sub { font-size: .76rem; color: var(--text-dim); }
+
+/* panels */
+.panel {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elev) 100%);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-card); padding: 20px;
+}
+.panel-head, .add-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 14px; flex-wrap: wrap; }
+
+/* add competitor */
+.add-form { display: flex; gap: .7rem; }
+.add-input { flex: 1; display: flex; align-items: center; gap: .6rem; min-width: 0;
+  background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 0 .85rem; transition: border-color .2s, box-shadow .2s; }
+.add-input:focus-within { border-color: var(--green-line); box-shadow: 0 0 0 3px var(--green-soft); }
+.add-input svg { flex: none; color: var(--text-dim); }
+.add-input input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--text);
+  font-family: var(--font); font-size: .96rem; padding: .8rem 0; }
+.add-input input::placeholder { color: var(--text-dim); }
+.add-note { font-size: .72rem; color: var(--text-dim); margin-top: .7rem; }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: 500 .86rem/1 var(--font); color: var(--text-muted);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px;
+  padding: .5rem .55rem .5rem .8rem; transition: background .18s, border-color .18s, color .18s, transform .18s;
+}
+.chip:hover { background: var(--surface-hover); color: var(--text); transform: translateY(-1px); }
+.chip-active { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
+.chip-dot { width: .55rem; height: .55rem; border-radius: 50%; flex: none; }
+.chip-x { opacity: .45; transition: opacity .18s, color .18s; border-radius: 50%; }
+.chip-x:hover { opacity: 1; color: var(--red); }
+
+/* feed grid */
+.feed-grid { grid-template-columns: 1.55fr 1fr; align-items: start; }
+.feed { display: grid; gap: 12px; }
+
+/* ad row/card */
+.ad {
+  display: flex; gap: 14px; align-items: stretch;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 12px; transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+.ad:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+.ad-body { flex: 1; min-width: 0; display: grid; gap: .4rem; align-content: center; }
+.ad-top { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.ad-event { font-size: .72rem; font-weight: 600; }
+.ad-seen { font-size: .7rem; color: var(--text-dim); margin-left: auto; }
+.ad-headline { font-size: .98rem; font-weight: 560; line-height: 1.35; letter-spacing: -.01em; }
+.ad-meta { font-size: .72rem; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* CSS-drawn faux ad thumbnail — clearly a placeholder, not a screenshot */
+.thumb {
+  flex: none; width: 74px; height: 74px; border-radius: 10px; position: relative; overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 20% 0%, hsl(var(--h) 60% 22% / .95), transparent 60%),
+    linear-gradient(150deg, hsl(var(--h) 45% 16%), var(--surface-2));
+  border: 1px solid var(--line-strong);
+  display: grid; place-items: center;
+}
+.thumb::after { /* faux "frame" hairline to read as a creative slot */
+  content: ""; position: absolute; inset: 8px; border: 1px dashed rgba(255,255,255,.1); border-radius: 6px;
+}
+.thumb-init { font: 680 1.6rem/1 var(--font); color: hsl(var(--h) 70% 72%); letter-spacing: -.03em; z-index: 1; }
+.thumb-fmt { position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font-size: .56rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); z-index: 1; }
+.thumb-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; z-index: 1; box-shadow: 0 0 0 2px var(--bg); }
+
+/* example tag */
+.ex-tag {
+  font-size: .6rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-dim); background: var(--surface-2); border: 1px solid var(--line);
+  padding: .14rem .4rem; border-radius: 999px;
+}
+
+/* scanning placeholder row */
+.scan-row {
+  display: flex; align-items: center; gap: .7rem;
+  background: var(--bg); border: 1px dashed var(--green-line); border-radius: var(--radius-sm);
+  padding: 14px; color: var(--text-muted); font-size: .92rem;
+}
+.scan-row strong { color: var(--text); }
+.scan-spin { flex: none; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--green-line); border-top-color: var(--green); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* digest email card */
+.digest-card {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elev) 100%);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow-pop); overflow: hidden; position: sticky; top: 84px;
+}
+.digest-bar { display: flex; align-items: center; justify-content: space-between; padding: .7rem .9rem; border-bottom: 1px solid var(--line); background: var(--bg-elev); }
+.digest-body { padding: 18px; }
+.digest-from { display: flex; align-items: center; gap: .7rem; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.digest-avatar { width: 34px; height: 34px; border-radius: 9px; flex: none; display: grid; place-items: center; background: var(--green-soft); border: 1px solid var(--green-line); }
+.digest-lede { font-size: .9rem; color: var(--text-muted); margin-bottom: 12px; }
+.digest-item { display: flex; align-items: center; gap: .7rem; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); }
+.digest-item + .digest-item { margin-top: 8px; }
+.digest-thumb { flex: none; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+  font: 680 1rem/1 var(--font); color: hsl(var(--h) 70% 72%);
+  background: linear-gradient(150deg, hsl(var(--h) 45% 18%), var(--surface-2)); border: 1px solid var(--line-strong); }
+.digest-h { font-size: .86rem; font-weight: 540; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.digest-badge { flex: none; font-size: .6rem; letter-spacing: .08em; color: var(--green); background: var(--green-soft); border: 1px solid var(--green-line); padding: .16rem .42rem; border-radius: 999px; }
+
+/* toast */
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px);
+  background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--text);
+  padding: .75rem 1.1rem; border-radius: 999px; font-size: .9rem; box-shadow: var(--shadow-pop);
+  opacity: 0; pointer-events: none; transition: opacity .3s var(--ease), transform .3s var(--ease); z-index: 80; max-width: 90vw;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- responsive ---------------------------------------------------------- */
+@media (max-width: 1040px){
+  .feed-grid { grid-template-columns: 1fr; }
+  .digest-card { position: static; }
+}
+@media (max-width: 980px){
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px){
+  .app-wrap { grid-template-columns: 1fr; }
+  .side { position: static; flex-direction: column; }
+  .side-nav { grid-auto-flow: row; }
+  .side-foot { margin-top: 4px; }
+  .side-link.active::before { display: none; }
+}
+@media (max-width: 560px){
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .add-form { flex-direction: column; }
+  .add-form .btn { width: 100%; }
+  .thumb { width: 58px; height: 58px; }
+  .thumb-init { font-size: 1.3rem; }
+}
+</style>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdRadar — Product roadmap, build status & 30/60/90 plan</title>
+<meta name="description" content="An honest look at where AdRadar is today and where it's going: what's built (front-of-house), what isn't (the monitoring engine), the 30/60/90 build plan, and the tech stack.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;680;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <img class="logo" src="assets/logo.svg" alt=""> AdRadar
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="demo.html">Live demo</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+    <a class="btn btn-primary" href="checkout.html">Start free trial</a>
+  </div>
+</header>
+
+<!-- HERO / INTRO -->
+<section class="section" style="padding-top:clamp(56px,9vw,104px);">
+  <div class="wrap" style="max-width:880px;">
+    <span class="eyebrow reveal">Product roadmap</span>
+    <h1 class="display reveal" style="margin-top:1.1rem;">
+      Where AdRadar is — and <span class="grad-text">where it's going</span>.
+    </h1>
+    <p class="lead reveal" style="margin-top:1.4rem;">
+      Straight version, no spin. Right now AdRadar is a finished <strong>front-of-house</strong> — the brand,
+      the marketing site, an interactive demo, and a checkout flow — sitting on top of a product that
+      <strong>isn't built yet</strong>. The actual monitoring engine that watches the Meta Ad Library, diffs
+      creatives, and emails you the digest does not exist today. This page lays out exactly what's done, what
+      isn't, what we're blocked on, and the 30/60/90-day plan to close that gap.
+    </p>
+    <div class="reveal" style="margin-top:1.6rem;">
+      <span class="badge"><span class="dot" style="background:var(--amber);box-shadow:0 0 0 3px rgba(255,176,32,.12);"></span>Pre-launch · product not shipped</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS TODAY -->
+<section class="section" id="status" style="background:var(--bg-elev); border-block:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow" style="justify-content:center;">Status today</span>
+      <h2 class="h2 reveal" style="margin-top:1rem;">An honest status board.</h2>
+      <p class="lead reveal" style="margin-top:1rem;">
+        What you can see and click today is the storefront. The engine behind it is on the to-build list.
+        We'd rather you know that now than discover it after paying.
+      </p>
+    </div>
+
+    <!-- legend -->
+    <div class="status-legend reveal mono">
+      <span><i class="pip" style="background:var(--green);"></i>Done</span>
+      <span><i class="pip" style="background:var(--amber);"></i>In progress</span>
+      <span><i class="pip" style="background:var(--text-dim);"></i>Planned — not built</span>
+      <span><i class="pip" style="background:var(--blue);"></i>Blocked on a step</span>
+    </div>
+
+    <!-- DONE -->
+    <h3 class="h3 status-group reveal">Built &amp; live</h3>
+    <div class="grid grid-3">
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill done"><span class="sdot"></span>Done</span>
+        <h4 class="status-name">Brand &amp; design system</h4>
+        <p class="muted">Name, voice, logo, color tokens, and the full CSS design system every page inherits.</p>
+      </div>
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill done"><span class="sdot"></span>Done</span>
+        <h4 class="status-name">Marketing site (landing page)</h4>
+        <p class="muted">The sales LP — hero, problem, mechanism, value stack, comparison, pricing, FAQ.</p>
+      </div>
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill done"><span class="sdot"></span>Done</span>
+        <h4 class="status-name">Interactive demo UI</h4>
+        <p class="muted">The dashboard demo screen — with clearly-labeled <em>example</em> ad data, not live captures.</p>
+      </div>
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill done"><span class="sdot"></span>Done</span>
+        <h4 class="status-name">Checkout UI</h4>
+        <p class="muted">Plan selection, order bump, and trial flow as a front-end. No live charge wired up yet.</p>
+      </div>
+    </div>
+
+    <!-- PLANNED -->
+    <h3 class="h3 status-group reveal">Not built yet — the actual product</h3>
+    <div class="grid grid-3">
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill planned"><span class="sdot"></span>Planned</span>
+        <h4 class="status-name">Monitoring backend</h4>
+        <p class="muted">The crawler that polls the Ad Library on a schedule plus the diff engine that detects new, changed, or paused creatives. <strong>This is the core of the product and it does not exist yet.</strong></p>
+      </div>
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill planned"><span class="sdot"></span>Planned</span>
+        <h4 class="status-name">Email digest delivery</h4>
+        <p class="muted">The daily digest with a screenshot of every new ad. No emails are sent today.</p>
+      </div>
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill planned"><span class="sdot"></span>Planned</span>
+        <h4 class="status-name">Auth</h4>
+        <p class="muted">Email + Google sign-in and real user accounts. The demo has no login behind it.</p>
+      </div>
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill planned"><span class="sdot"></span>Planned</span>
+        <h4 class="status-name">Billing</h4>
+        <p class="muted">Subscriptions, trials, and recurring charges. The checkout is UI only for now.</p>
+      </div>
+    </div>
+
+    <!-- BLOCKED -->
+    <h3 class="h3 status-group reveal">Blocked on an external step</h3>
+    <div class="grid grid-2">
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill blocked"><span class="sdot"></span>Blocked</span>
+        <h4 class="status-name">Live Meta Ad Library data</h4>
+        <p class="muted">Pulling real competitor ads needs Meta identity verification at
+          <span class="mono">facebook.com/ads/library/api</span>. Until that clears, every ad you see in the
+          demo is illustrative example data — never a real captured ad.</p>
+      </div>
+      <div class="card card-hover reveal status-item">
+        <span class="status-pill blocked"><span class="sdot"></span>Blocked</span>
+        <h4 class="status-name">Live billing</h4>
+        <p class="muted">Real charges need a Stripe API key wired into the checkout. The plans and prices are real;
+          the payment path isn't connected yet, so no money moves.</p>
+      </div>
+    </div>
+
+    <!-- honesty callout -->
+    <div class="card reveal honesty" style="margin-top:40px;">
+      <span class="badge badge-green"><span class="dot"></span>The honest bottom line</span>
+      <p class="lead" style="margin-top:1rem; color:var(--text);">
+        AdRadar is <strong>not a working product yet</strong> — only the front-of-house (brand, site, demo,
+        checkout) is built. The monitoring engine, email delivery, auth, and billing are still to be built, and
+        two pieces are gated on external steps (Meta verification, Stripe key). We won't take a real payment or
+        claim a captured ad is real until the engine behind it actually runs.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD ROADMAP 30/60/90 -->
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow" style="justify-content:center;">Build roadmap</span>
+      <h2 class="h2 reveal" style="margin-top:1rem;">30 / 60 / 90 days.</h2>
+      <p class="lead reveal" style="margin-top:1rem;">
+        The plan to take AdRadar from storefront to a product people pay to keep. Each phase has one goal it
+        has to hit before the next begins.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <!-- PHASE 1 -->
+      <div class="card card-hover reveal phase">
+        <div class="phase-head">
+          <span class="phase-tag mono">Days 0–30</span>
+          <span class="phase-n mono">01</span>
+        </div>
+        <h3 class="h3">Build &amp; validate by hand</h3>
+        <ul class="phase-list">
+          <li><span class="ck">→</span>Lock the <span class="mono">adradar.com</span> domain (or a close variant)</li>
+          <li><span class="ck">→</span>Ship the MVP: auth + add competitor + cron scraper + email digest (Supabase + Python + Resend)</li>
+          <li><span class="ck">→</span>Capture LP: hero + demo gif + free-trial CTA (Astro / Next.js)</li>
+          <li><span class="ck">→</span>Wire Stripe: Starter $19, Growth $29, Pro $59 + 14-day trial</li>
+          <li><span class="ck">→</span>Hand-recruit 10–20 beta testers via r/SideProject, r/PPC, and X DMs</li>
+        </ul>
+        <div class="phase-goal">
+          <span class="mono">Goal metric</span>
+          <strong>15+ active trials by D30, at least 3 paying.</strong>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="card card-hover reveal phase">
+        <div class="phase-head">
+          <span class="phase-tag mono">Days 31–60</span>
+          <span class="phase-n mono">02</span>
+        </div>
+        <h3 class="h3">Validate conversion, turn on paid</h3>
+        <ul class="phase-list">
+          <li><span class="ck">→</span>Read D1–D14 of every trial: how many got an alert on day one? (quick-win rate)</li>
+          <li><span class="ck">→</span>Interview 5 trial users — churned or paid — on what worked and what stalled</li>
+          <li><span class="ck">→</span>Fix onboarding from those interviews before spending on ads</li>
+          <li><span class="ck">→</span>Launch the first Meta Ads campaign: angle 1 ("stop opening the Ad Library") + angle 2 ("you're the last to know"), $15/day</li>
+          <li><span class="ck">→</span>Post 3 build-in-public updates on X with real data from the first alerts fired</li>
+        </ul>
+        <div class="phase-goal">
+          <span class="mono">Goal metric</span>
+          <strong>50+ active trials, 10+ paying, MRR over $200.</strong>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="card card-hover reveal phase">
+        <div class="phase-head">
+          <span class="phase-tag mono">Days 61–90</span>
+          <span class="phase-n mono">03</span>
+        </div>
+        <h3 class="h3">Optimize &amp; scale</h3>
+        <ul class="phase-list">
+          <li><span class="ck">→</span>Scale the winning Meta campaign (+20%/week while CPA &lt; $10)</li>
+          <li><span class="ck">→</span>Add remarketing: non-trial visitors + trialists who didn't convert</li>
+          <li><span class="ck">→</span>Launch on Product Hunt (backlinks + indie-hacker reach)</li>
+          <li><span class="ck">→</span>Ship the checkout order bump: "+ Google Ads monitoring for $9/mo"</li>
+          <li><span class="ck">→</span>Add the automatic weekly digest ("your week of intel") as a retention feature</li>
+        </ul>
+        <div class="phase-goal">
+          <span class="mono">Goal metric</span>
+          <strong>150+ trials total, 30+ paying, MRR over $700, month-2 churn under 20%.</strong>
+        </div>
+      </div>
+    </div>
+
+    <p class="dim mono center" style="margin-top:1.6rem; font-size:.78rem;">
+      Targets are [ESTIMATIVA / PROJEÇÃO] from offer card 002 — goals to hit, not results achieved.
+    </p>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section" id="stack" style="background:var(--bg-elev); border-block:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow" style="justify-content:center;">Tech stack</span>
+      <h2 class="h2 reveal" style="margin-top:1rem;">What it'll be built on.</h2>
+      <p class="lead reveal" style="margin-top:1rem;">
+        Boring, proven pieces — chosen so the MVP ships in weeks, not quarters. This is the intended stack;
+        most of it isn't wired up yet.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card card-hover reveal stack-card">
+        <span class="stack-label mono">Backend</span>
+        <h3 class="h3">FastAPI · Python</h3>
+        <p class="muted">The API and job orchestration. Lean, fast to build, easy to schedule.</p>
+      </div>
+      <div class="card card-hover reveal stack-card">
+        <span class="stack-label mono">Scraping</span>
+        <h3 class="h3">Playwright headless</h3>
+        <p class="muted">Renders the JS-heavy Meta Ad Library to capture creatives — no reliable free official API.</p>
+      </div>
+      <div class="card card-hover reveal stack-card">
+        <span class="stack-label mono">Storage</span>
+        <h3 class="h3">Supabase</h3>
+        <p class="muted">Postgres for users and competitors, ads as JSON, screenshots in a Storage bucket.</p>
+      </div>
+      <div class="card card-hover reveal stack-card">
+        <span class="stack-label mono">Email</span>
+        <h3 class="h3">Resend / SendGrid</h3>
+        <p class="muted">Delivers the daily digest with a screenshot of each new ad. Marginal cost per send.</p>
+      </div>
+      <div class="card card-hover reveal stack-card">
+        <span class="stack-label mono">Payments</span>
+        <h3 class="h3">Stripe</h3>
+        <p class="muted">Subscriptions, the 14-day trial, the order bump, and upgrade/downgrade paths.</p>
+      </div>
+      <div class="card card-hover reveal stack-card">
+        <span class="stack-label mono">Frontend</span>
+        <h3 class="h3">Astro / Next + Tailwind</h3>
+        <p class="muted">The 3–4 screens of app and marketing surface. Simple by design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MVP CORE FEATURES -->
+<section class="section" id="mvp">
+  <div class="wrap mvp-grid">
+    <div>
+      <span class="eyebrow">MVP scope</span>
+      <h2 class="h2 reveal" style="margin-top:1rem;">The six things v1 has to do.</h2>
+      <p class="lead reveal" style="margin-top:1rem;">
+        Nothing more until these work end-to-end. This is the line between "storefront" and "product" — and
+        none of it is shipped yet.
+      </p>
+      <a class="btn btn-ghost mt-3" href="demo.html">See the demo UI →</a>
+    </div>
+    <ul class="mvp-list">
+      <li>
+        <span class="num mono">01</span>
+        <div><strong>Auth</strong><span class="muted">Email + Google OAuth sign-in and real accounts.</span></div>
+      </li>
+      <li>
+        <span class="num mono">02</span>
+        <div><strong>Competitor CRUD</strong><span class="muted">Add, edit, and remove monitored brands by name or Facebook page.</span></div>
+      </li>
+      <li>
+        <span class="num mono">03</span>
+        <div><strong>Scheduled crawler</strong><span class="muted">Polls the Ad Library on a cron — every 6h on the MVP, hourly on Pro.</span></div>
+      </li>
+      <li>
+        <span class="num mono">04</span>
+        <div><strong>Ad diff detection</strong><span class="muted">Flags every creative that's new, paused, or modified since last check.</span></div>
+      </li>
+      <li>
+        <span class="num mono">05</span>
+        <div><strong>Email digest</strong><span class="muted">A daily summary with a screenshot of each new ad.</span></div>
+      </li>
+      <li>
+        <span class="num mono">06</span>
+        <div><strong>Simple dashboard</strong><span class="muted">One screen: your competitors plus their ad history.</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section center" style="background:var(--bg-elev); border-top:1px solid var(--line);">
+  <div class="wrap">
+    <h2 class="display reveal" style="max-width:28rem; margin-inline:auto;">Want in when the engine ships?</h2>
+    <p class="lead reveal" style="margin-top:1.2rem;">
+      The storefront is open. The product is being built. Join the trial list and you'll be first when monitoring goes live.
+    </p>
+    <a class="btn btn-primary btn-lg reveal" style="margin-top:2rem;" href="checkout.html">Join the trial list →</a>
+    <p class="mono reveal" style="margin-top:1.1rem; font-size:.82rem; color:var(--text-dim);">
+      No charge today · billing isn't live yet · you'll be notified before anything is built against your account
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap flex items-center justify-between gap-2" style="flex-wrap:wrap;">
+    <span class="brand"><img class="logo" src="assets/logo.svg" alt=""> AdRadar</span>
+    <span>Competitive ad intelligence for people without an intel team.</span>
+    <span class="mono">© 2026 · built by Steve</span>
+  </div>
+</footer>
+
+<script>
+/* scroll reveal — animate if supported, but NEVER leave content invisible */
+(function(){
+  var show = function(el){ el.classList.add('in'); };
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.08, rootMargin:'0px 0px -4% 0px'});
+    window.__io = io;
+    document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4*60)+'ms';io.observe(el);});
+  } else {
+    document.querySelectorAll('.reveal').forEach(show);
+  }
+  /* safety net: anything still hidden after load becomes visible no matter what */
+  window.__revealAll = function(){ document.querySelectorAll('.reveal:not(.in)').forEach(show); };
+  window.addEventListener('load', function(){ setTimeout(window.__revealAll, 1200); });
+})();
+</script>
+<style>
+/* page-local styles that build on the design system */
+
+/* status legend */
+.status-legend{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:center;margin-bottom:44px;font-size:.78rem;letter-spacing:.04em;color:var(--text-muted)}
+.status-legend span{display:inline-flex;align-items:center;gap:.5rem}
+.status-legend .pip{width:.6rem;height:.6rem;border-radius:50%;display:inline-block}
+
+/* status groups */
+.status-group{margin:48px 0 22px;color:var(--text)}
+.status-group:first-of-type{margin-top:8px}
+
+/* status item cards */
+.status-item{display:flex;flex-direction:column;gap:.55rem}
+.status-name{font-size:1.06rem;font-weight:600;letter-spacing:-.02em}
+.status-item p{font-size:.93rem}
+.status-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.36rem .6rem;border-radius:999px;border:1px solid var(--line)}
+.status-pill .sdot{width:.45rem;height:.45rem;border-radius:50%}
+.status-pill.done{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+.status-pill.done .sdot{background:var(--green)}
+.status-pill.progress{background:rgba(255,176,32,.12);color:var(--amber);border-color:rgba(255,176,32,.32)}
+.status-pill.progress .sdot{background:var(--amber)}
+.status-pill.planned{background:var(--surface-2);color:var(--text-dim)}
+.status-pill.planned .sdot{background:var(--text-dim)}
+.status-pill.blocked{background:var(--blue-soft);color:var(--blue);border-color:rgba(77,124,254,.32)}
+.status-pill.blocked .sdot{background:var(--blue)}
+
+/* honesty callout */
+.honesty{border-color:var(--green-line);box-shadow:var(--glow-green)}
+
+/* phase cards */
+.phase{display:flex;flex-direction:column}
+.phase-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.phase-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);padding:.34rem .6rem;border-radius:999px}
+.phase-n{font-size:1.6rem;color:var(--text-dim);opacity:.6}
+.phase h3{margin-bottom:1rem}
+.phase-list{list-style:none;display:grid;gap:.85rem;margin:0 0 1.6rem;flex:1}
+.phase-list li{display:flex;gap:.7rem;color:var(--text-muted);font-size:.93rem;line-height:1.5}
+.phase-list .ck{color:var(--green);flex:none;font-weight:600}
+.phase-goal{border-top:1px solid var(--line);padding-top:1.1rem;display:grid;gap:.4rem}
+.phase-goal .mono{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.phase-goal strong{color:var(--text);font-size:.96rem;font-weight:600;line-height:1.4}
+
+/* stack cards */
+.stack-card{display:flex;flex-direction:column;gap:.5rem}
+.stack-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.stack-card h3{font-size:1.18rem}
+.stack-card p{font-size:.93rem}
+
+/* mvp */
+.mvp-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.mvp-list{list-style:none;display:grid;gap:14px}
+.mvp-list li{display:flex;gap:1rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mvp-list .num{flex:none;width:30px;color:var(--green);font-weight:600;font-size:.9rem;padding-top:.15rem}
+.mvp-list strong{display:block;font-weight:600;letter-spacing:-.01em}
+.mvp-list .muted{font-size:.9rem}
+
+@media(max-width:900px){.mvp-grid{grid-template-columns:1fr}}
+</style>
+</body>
+</html>
